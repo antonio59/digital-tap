@@ -31,6 +31,7 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Bug Fixes
 
+- **security**: Bump next to 16.4.6 (#180)
 - **security**: Pin undici to 7.30.1 (#157)
 - **security**: Pin sharp to 0.35.5 and source-map-js to 1.2.2 (#141)
 - **security**: Bump brace-expansion to 1.1.21 and 5.0.12 (#131)
@@ -264,6 +265,8 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Weekly tweet brief [skip ci]
+- Update changelog [skip ci]
 - **release**: Versioning from package.json, release notes and version in the app (#179)
 - Weekly tweet brief [skip ci]
 - Weekly tweet brief [skip ci]
