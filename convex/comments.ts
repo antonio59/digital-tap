@@ -1,5 +1,5 @@
 import { v } from "convex/values"
-import { mutation, query } from "./_generated/server"
+import { internalMutation, mutation, query } from "./_generated/server"
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 const MAX_PENDING_UPLOADS_PER_TOKEN = 3
@@ -132,19 +132,14 @@ export const confirmUpload = mutation({
   },
 })
 
-// Admin moderation: deletes a comment row and its attached blob. Gated by the
-// shared admin secret, which the session-authenticated Pages Function injects
-// server-side — never exposed to the client.
-export const remove = mutation({
+// Admin moderation: deletes a comment row and its attached blob. Internal
+// only — the public Convex API cannot call it. /api/admin/comments invokes
+// it with the Convex deploy key after the admin session cookie is verified.
+export const remove = internalMutation({
   args: {
     commentId: v.id("comments"),
-    adminToken: v.string(),
   },
   handler: async (ctx, args) => {
-    const secret = process.env.ADMIN_PASSWORD
-    if (!secret || args.adminToken !== secret) {
-      return { success: false, error: "Unauthorised" }
-    }
     const comment = await ctx.db.get(args.commentId)
     if (!comment) {
       return { success: false, error: "Not found" }

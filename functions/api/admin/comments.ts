@@ -1,17 +1,18 @@
 import { json, type FunctionContext } from "../../_lib/env"
 import { getCookie, verifySessionToken } from "../../_lib/admin"
-import { convexMutation } from "../../_lib/convex"
+import { convexAdminMutation } from "../../_lib/convex"
 
 // Admin moderation endpoint: deletes a comment row and its attached storage
-// blob via the admin-gated comments:remove mutation. Requires a valid
-// admin_session cookie.
+// blob via the internal comments:remove mutation. Requires a valid
+// admin_session cookie. The Convex deploy key is attached server-side.
 export async function onRequestPost({ request, env }: FunctionContext): Promise<Response> {
   if (!(await verifySessionToken(env, getCookie(request, "admin_session")))) {
     return json({ error: "Unauthorised" }, 401)
   }
 
   const convexUrl = env.NEXT_PUBLIC_CONVEX_URL
-  if (!convexUrl || !env.ADMIN_PASSWORD) {
+  const adminKey = env.CONVEX_DEPLOY_KEY
+  if (!convexUrl || !adminKey) {
     return json({ error: "Moderation is not configured" }, 503)
   }
 
@@ -28,10 +29,11 @@ export async function onRequestPost({ request, env }: FunctionContext): Promise<
   }
 
   try {
-    const result = await convexMutation<{ success: boolean; error?: string }>(
+    const result = await convexAdminMutation<{ success: boolean; error?: string }>(
       convexUrl,
       "comments:remove",
-      { commentId, adminToken: env.ADMIN_PASSWORD },
+      adminKey,
+      { commentId },
     )
     if (!result.success) {
       return json({ error: result.error ?? "Failed to delete comment" }, 400)

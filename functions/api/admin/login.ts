@@ -8,6 +8,11 @@ export async function onRequestPost({ request, env }: FunctionContext): Promise<
   if (!env.ADMIN_PASSWORD) {
     return json({ error: "Admin is not configured" }, 503)
   }
+  // Fail closed before checking the password. Do not sign a session with
+  // ADMIN_PASSWORD when the dedicated HMAC key is missing.
+  if (!env.SESSION_SECRET) {
+    return json({ error: "SESSION_SECRET is not configured" }, 500)
+  }
 
   let password = ""
   try {

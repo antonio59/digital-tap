@@ -1,12 +1,13 @@
 {
   "name": "digital-tap",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts",
     "preview": "next build && wrangler pages dev out",
     "deploy": "next build && wrangler pages deploy out"
   },
@@ -37,6 +38,7 @@
     "eslint-config-next": "16.4.6",
     "playwright": "^1.64.1",
     "tailwindcss": "^4.3.4",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "wrangler": "^4.161.0"
   },

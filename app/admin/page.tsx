@@ -91,9 +91,13 @@ export default function AdminDashboard() {
       setIsAuthenticated(true);
       fetchStats();
     } else {
+      const body = (await response.json().catch(() => null)) as { error?: string } | null;
+      const misconfigured = response.status !== 401;
       toast({
-        title: "Access Denied",
-        description: "Incorrect password. Please try again.",
+        title: misconfigured ? "Sign-in unavailable" : "Access Denied",
+        description: misconfigured
+          ? (body?.error ?? "Could not sign in.")
+          : "Incorrect password. Please try again.",
         variant: "destructive",
       });
     }

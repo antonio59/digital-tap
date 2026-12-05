@@ -1,23 +1,18 @@
 import { v } from "convex/values"
-import { mutation } from "./_generated/server"
+import { internalMutation } from "./_generated/server"
 
 const TOKEN_LIMIT = 5
 const TOKEN_WINDOW_MS = 24 * 60 * 60 * 1000
 
-// Mints a single-use action token. Only callable by the /api/voter-token Pages
-// Function, which supplies the shared issuer secret and a SHA-256 hash of the
-// caller's IP as the rate-limit key. Public callers cannot mint tokens because
-// they cannot supply the secret.
-export const issue = mutation({
+// Mints a single-use action token. Internal only — the public Convex API
+// cannot call it. /api/voter-token invokes it with the Convex deploy key.
+// The rate-limit key is a SHA-256 hash of the caller IP, computed at the
+// edge so the raw IP is never stored.
+export const issue = internalMutation({
   args: {
     key: v.string(),
-    issuerSecret: v.string(),
   },
   handler: async (ctx, args) => {
-    const secret = process.env.TOKEN_ISSUER_SECRET
-    if (!secret || args.issuerSecret !== secret) {
-      return { success: false, error: "Unauthorised" }
-    }
     if (args.key.length === 0 || args.key.length > 128) {
       return { success: false, error: "Invalid request" }
     }
