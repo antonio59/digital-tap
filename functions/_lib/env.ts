@@ -1,7 +1,9 @@
 export interface Env {
   ADMIN_PASSWORD?: string
   SESSION_SECRET?: string
-  TOKEN_ISSUER_SECRET?: string
+  // Convex production deploy key. Admin auth for internal mutations
+  // (comments:remove, tokens:issue). Never expose this to the client.
+  CONVEX_DEPLOY_KEY?: string
   NEXT_PUBLIC_CONVEX_URL?: string
   RESEND_API_KEY?: string
   CONTACT_TO_EMAIL?: string

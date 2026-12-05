@@ -48,16 +48,21 @@ pnpm deploy
 npx wrangler pages secret put RESEND_API_KEY
 npx wrangler pages secret put CONTACT_TO_EMAIL
 npx wrangler pages secret put ADMIN_PASSWORD
-npx wrangler pages secret put SESSION_SECRET        # recommended: random, unrelated to ADMIN_PASSWORD
-npx wrangler pages secret put TOKEN_ISSUER_SECRET   # required for voting/comments
+npx wrangler pages secret put SESSION_SECRET      # required; random, unrelated to ADMIN_PASSWORD
+npx wrangler pages secret put CONVEX_DEPLOY_KEY   # required; Convex production deploy key
 ```
 
-`NEXT_PUBLIC_CONVEX_URL` is needed both at build time (client bundle) and as a Pages env var for the stats Function — set it under **Pages → Settings → Environment variables**. For `wrangler pages dev`, copy values into `.dev.vars` (gitignored).
+`NEXT_PUBLIC_CONVEX_URL` is needed both at build time (client bundle) and as a Pages env var for the Functions — set it under **Pages → Settings → Environment variables**. For `wrangler pages dev`, copy values into `.dev.vars` (gitignored).
 
-Two env vars also live on the **Convex deployment** (set via `npx convex env set NAME=value` or the dashboard → Settings → Environment Variables):
+`SESSION_SECRET` signs the admin session cookie and is required. If it is unset, admin login fails closed (HTTP 500) and no session is issued. Do not reuse `ADMIN_PASSWORD`: a captured cookie must not be an offline oracle for the password. Generate one with `openssl rand -base64 32`. Existing cookies signed by the old password fallback stop working once this is set (or once the fallback is removed); sign in again.
 
-- `TOKEN_ISSUER_SECRET` — must match the Pages secret; gates token issuance
-- `ADMIN_PASSWORD` — enables admin-gated Convex mutations (comment deletion, GDPR erasure via `lifecycle:eraseUser`)
+`CONVEX_DEPLOY_KEY` is the Convex **production deploy key** (dashboard → Settings → Deploy keys). Pages Functions send it as admin auth to call internal Convex mutations (`comments:remove`, `tokens:issue`). It is a full deployment credential: set it only as a Pages secret, never as `NEXT_PUBLIC_*`. Comment deletion and voter-token issuance stay unavailable until it is set.
+
+`ADMIN_PASSWORD` is the admin login password on Pages only. It is not sent to Convex.
+
+Deploy order for this change: set `SESSION_SECRET` and `CONVEX_DEPLOY_KEY` on Pages first, deploy the Convex functions, then deploy Pages immediately. Deploying Convex first closes the old public mutations; token issuance and comment deletion fail until the new Pages Functions are live. After both are live, remove `TOKEN_ISSUER_SECRET` from Pages and from the Convex deployment, and remove `ADMIN_PASSWORD` from the Convex deployment only (`npx convex env remove ADMIN_PASSWORD`). Keep `ADMIN_PASSWORD` on Pages.
+
+GDPR erasure (`lifecycle:eraseUser`) is an internal mutation. Run it from the Convex dashboard or `npx convex run lifecycle:eraseUser '{"userId":"<id>"}'`.
 
 ## Agent tooling
 

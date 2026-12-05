@@ -4,11 +4,15 @@ const SESSION_PAYLOAD = "dlr-digital-tap:admin-session:v1"
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000
 const encoder = new TextEncoder()
 
-// SESSION_SECRET is a dedicated high-entropy HMAC key so a captured token is
-// not an offline oracle for the interactive password. ADMIN_PASSWORD is the
-// fallback for deployments that haven't set it yet.
-function secret(env: Env): string | undefined {
-  return env.SESSION_SECRET ?? env.ADMIN_PASSWORD
+// SESSION_SECRET is the dedicated high-entropy HMAC key for admin session
+// cookies. There is no fallback to ADMIN_PASSWORD: signing with the password
+// would make a captured cookie an offline oracle for it, and a missing key
+// must fail closed rather than weaken the session.
+function sessionSecret(env: Env): string {
+  if (!env.SESSION_SECRET) {
+    throw new Error("SESSION_SECRET is not configured")
+  }
+  return env.SESSION_SECRET
 }
 
 async function hmacHex(key: string, message: string): Promise<string> {
@@ -47,20 +51,19 @@ export async function verifyAdminPassword(env: Env, candidate: string | undefine
  *  server-side in verifySessionToken, so a token cannot outlive its window. */
 export async function createSessionToken(env: Env): Promise<string> {
   const exp = (Date.now() + SESSION_TTL_MS).toString()
-  const sig = await hmacHex(secret(env)!, `${SESSION_PAYLOAD}:${exp}`)
+  const sig = await hmacHex(sessionSecret(env), `${SESSION_PAYLOAD}:${exp}`)
   return `${exp}.${sig}`
 }
 
 export async function verifySessionToken(env: Env, token: string | undefined): Promise<boolean> {
-  const s = secret(env)
-  if (!s || !token) return false
+  if (!env.SESSION_SECRET || !token) return false
   const dot = token.indexOf(".")
   if (dot <= 0) return false
   const exp = token.slice(0, dot)
   const sig = token.slice(dot + 1)
   const expMs = Number(exp)
   if (!Number.isFinite(expMs) || expMs < Date.now()) return false
-  return safeCompare(sig, await hmacHex(s, `${SESSION_PAYLOAD}:${exp}`))
+  return safeCompare(sig, await hmacHex(env.SESSION_SECRET, `${SESSION_PAYLOAD}:${exp}`))
 }
 
 export function getCookie(request: Request, name: string): string | undefined {

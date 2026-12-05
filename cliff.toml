@@ -9,6 +9,14 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.0.1] - 2026-12-05
+
+Security fix for admin sign-in and privileged database actions.
+
+### Security
+- Comment deletion, voter-token issuance, and account erasure are no longer public Convex functions. The site's server calls them with a deploy key after the usual checks.
+- Admin sign-in requires a dedicated session secret. The site will not sign a session with the admin password if that secret is missing.
+
 ## [1.0.0] - 2026-11-23
 
 First recorded release of the live Digital Tap citizen campaign site.

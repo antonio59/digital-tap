@@ -1,21 +1,15 @@
 import { v } from "convex/values"
-import { internalMutation, mutation } from "./_generated/server"
+import { internalMutation } from "./_generated/server"
 
 // GDPR/UK-DPA erasure path promised in app/privacy/page.tsx: deletes every
 // vote, comment (with its image blob), and analytics row tied to a userId.
-// Gated by the shared admin secret, injected server-side by a Pages Function
-// or invoked manually from the Convex dashboard by the operator.
-export const eraseUser = mutation({
+// Internal only. Operators run it from the Convex dashboard or
+// `npx convex run lifecycle:eraseUser '{"userId":"<id>"}'`.
+export const eraseUser = internalMutation({
   args: {
     userId: v.string(),
-    adminToken: v.string(),
   },
   handler: async (ctx, args) => {
-    const secret = process.env.ADMIN_PASSWORD
-    if (!secret || args.adminToken !== secret) {
-      return { success: false, error: "Unauthorised" }
-    }
-
     let deleted = 0
 
     const votes = await ctx.db

@@ -1,13 +1,14 @@
 import { json, type FunctionContext } from "../_lib/env"
 import { sha256Hex } from "../_lib/admin"
-import { convexMutation } from "../_lib/convex"
+import { convexAdminMutation } from "../_lib/convex"
 
 // Mints a single-use action token for votes/comments/uploads. Issuance is
-// rate-limited per source IP inside the Convex mutation; the IP is hashed
-// before it leaves the edge so no raw client IP is stored.
+// rate-limited per source IP inside the internal Convex mutation; the IP is
+// hashed before it leaves the edge so no raw client IP is stored.
 export async function onRequestPost({ request, env }: FunctionContext): Promise<Response> {
   const convexUrl = env.NEXT_PUBLIC_CONVEX_URL
-  if (!convexUrl || !env.TOKEN_ISSUER_SECRET) {
+  const adminKey = env.CONVEX_DEPLOY_KEY
+  if (!convexUrl || !adminKey) {
     return json({ success: false, error: "Voting is not configured" }, 503)
   }
 
@@ -15,10 +16,11 @@ export async function onRequestPost({ request, env }: FunctionContext): Promise<
   const key = `tok:${await sha256Hex(ip)}`
 
   try {
-    const result = await convexMutation<{ success: boolean; token?: string; error?: string }>(
+    const result = await convexAdminMutation<{ success: boolean; token?: string; error?: string }>(
       convexUrl,
       "tokens:issue",
-      { key, issuerSecret: env.TOKEN_ISSUER_SECRET },
+      adminKey,
+      { key },
     )
     if (!result.success || !result.token) {
       return json({ success: false, error: result.error ?? "Rate limited" }, 429)
