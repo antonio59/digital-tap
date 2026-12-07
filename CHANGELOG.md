@@ -92,6 +92,7 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Changes
 
+- **deps-dev**: Bump @types/node from 26.6.5 to 26.6.11 (#189)
 - **deps-dev**: Bump wrangler from 4.158.0 to 4.161.0 (#178)
 - **deps**: Bump lucide-react from 1.69.0 to 1.72.0 (#175)
 - **deps-dev**: Bump @tailwindcss/postcss from 4.3.4 to 4.3.5 (#174)
@@ -265,6 +266,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Weekly tweet brief [skip ci]
 - Update changelog [skip ci]
 - **release**: Versioning from package.json, release notes and version in the app (#179)
