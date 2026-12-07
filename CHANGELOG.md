@@ -92,6 +92,7 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Changes
 
+- **deps**: Bump lucide-react from 1.72.0 to 1.87.0 (#182)
 - **deps-dev**: Bump wrangler from 4.161.0 to 4.171.0 (#183)
 - **deps-dev**: Bump @types/react from 19.3.0 to 19.3.3 (#184)
 - **deps-dev**: Bump eslint-config-next from 16.4.6 to 16.5.0 (#188)
@@ -273,6 +274,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
