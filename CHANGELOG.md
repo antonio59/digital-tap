@@ -92,6 +92,9 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Changes
 
+- **deps**: Bump tailwind-merge from 3.7.0 to 3.7.3 (#185)
+- **deps**: Bump convex from 1.47.0 to 1.51.1 (#186)
+- **deps-dev**: Bump playwright from 1.64.1 to 1.65.2 (#187)
 - **deps-dev**: Bump @types/node from 26.6.5 to 26.6.11 (#189)
 - **deps-dev**: Bump wrangler from 4.158.0 to 4.161.0 (#178)
 - **deps**: Bump lucide-react from 1.69.0 to 1.72.0 (#175)
@@ -266,6 +269,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Weekly tweet brief [skip ci]
 - Update changelog [skip ci]
