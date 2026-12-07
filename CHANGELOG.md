@@ -92,6 +92,7 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Changes
 
+- **deps-dev**: Bump tailwindcss from 4.3.4 to 4.3.5 (#177)
 - **deps**: Bump tailwind-merge from 3.7.0 to 3.7.3 (#185)
 - **deps**: Bump convex from 1.47.0 to 1.51.1 (#186)
 - **deps-dev**: Bump playwright from 1.64.1 to 1.65.2 (#187)
@@ -269,6 +270,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Weekly tweet brief [skip ci]
