@@ -92,6 +92,7 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Changes
 
+- **deps-dev**: Bump playwright from 1.65.2 to 1.66.0 (#197)
 - **deps**: Bump @radix-ui/react-select from 2.4.1 to 2.4.4 (#198)
 - **deps**: Bump lucide-react from 1.72.0 to 1.87.0 (#182)
 - **deps-dev**: Bump wrangler from 4.161.0 to 4.171.0 (#183)
@@ -275,6 +276,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Weekly tweet brief [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
