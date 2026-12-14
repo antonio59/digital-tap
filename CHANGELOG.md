@@ -92,6 +92,7 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Changes
 
+- **deps**: Bump lucide-react from 1.88.0 to 1.90.0 (#195)
 - **deps**: Bump @radix-ui/react-slot from 1.5.0 to 1.5.3 (#196)
 - **deps-dev**: Bump playwright from 1.65.2 to 1.66.0 (#197)
 - **deps**: Bump @radix-ui/react-select from 2.4.1 to 2.4.4 (#198)
@@ -277,6 +278,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Weekly tweet brief [skip ci]
