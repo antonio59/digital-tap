@@ -92,6 +92,7 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Changes
 
+- **deps**: Bump next from 16.4.6 to 16.5.1 (#193)
 - **deps**: Bump convex from 1.51.1 to 1.51.2 (#191)
 - **deps**: Bump @radix-ui/react-label from 2.1.17 to 2.1.20 (#194)
 - **deps-dev**: Bump wrangler from 4.171.0 to 4.173.1 (#190)
@@ -281,6 +282,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
