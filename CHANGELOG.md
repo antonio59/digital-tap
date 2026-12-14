@@ -92,6 +92,7 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Changes
 
+- **deps**: Bump @radix-ui/react-label from 2.1.17 to 2.1.20 (#194)
 - **deps-dev**: Bump wrangler from 4.171.0 to 4.173.1 (#190)
 - **deps**: Bump lucide-react from 1.88.0 to 1.90.0 (#195)
 - **deps**: Bump @radix-ui/react-slot from 1.5.0 to 1.5.3 (#196)
@@ -279,6 +280,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
