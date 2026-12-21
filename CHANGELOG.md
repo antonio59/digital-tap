@@ -93,6 +93,7 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Changes
 
+- **deps**: Bump @radix-ui/react-label from 2.1.20 to 2.1.21 (#204)
 - **deps**: Bump next from 16.5.1 to 16.5.3 (#203)
 - **deps**: Bump @radix-ui/react-toast from 1.3.1 to 1.3.6 (#201)
 - **deps**: Bump @radix-ui/react-slot from 1.5.3 to 1.5.4 (#200)
@@ -290,6 +291,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
