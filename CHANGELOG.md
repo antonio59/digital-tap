@@ -92,6 +92,8 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### Changes
 
+- **deps-dev**: Bump eslint-config-next from 16.5.0 to 16.5.3 (#205)
+- **deps**: Bump convex from 1.51.2 to 1.52.0 (#207)
 - **deps-dev**: Bump @types/react from 19.3.3 to 19.3.4 (#208)
 - **deps**: Bump @radix-ui/react-tabs from 1.2.1 to 1.2.4 (#192)
 - **deps**: Bump next from 16.4.6 to 16.5.1 (#193)
@@ -284,6 +286,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Weekly tweet brief [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
