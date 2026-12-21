@@ -65,6 +65,7 @@ First recorded release of the live Digital Tap citizen campaign site.
 
 ### CI/CD
 
+- Bump google/osv-scanner-action from 2.7.1 to 2.8.0 (#199)
 - Bump google/osv-scanner-action from 2.7.0 to 2.7.1 (#171)
 - Bump google/osv-scanner-action from 2.6.0 to 2.7.0 (#142)
 - Bump google/osv-scanner-action from 2.5.1 to 2.6.0 (#110)
@@ -286,6 +287,7 @@ ci: bump actions/checkout from 4 to 6
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Weekly tweet brief [skip ci]
 - Update changelog [skip ci]
